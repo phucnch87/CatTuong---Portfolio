@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cát Tường - Portfolio</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #fff;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+    header {
+        background-color: white;
+        border-bottom: 3px solid gold;
+        text-align: center;
+        padding: 20px;
+    }
+    header h1 {
+        font-size: 2em;
+        color: gold;
+        margin: 0;
+    }
+    header p {
+        color: #777;
+        font-style: italic;
+    }
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .project {
+        border: 1px solid #eee;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .project img {
+        width: 100%;
+        height: auto;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    .project img:hover {
+        transform: scale(1.05);
+    }
+    .project h3 {
+        margin: 10px;
+        color: gold;
+    }
+    .project p {
+        margin: 0 10px 10px;
+        font-size: 0.9em;
+        color: #555;
+    }
+    footer {
+        background-color: #f9f9f9;
+        border-top: 3px solid gold;
+        text-align: center;
+        padding: 15px;
+        font-size: 0.9em;
+        color: #555;
+    }
+    /* Lightbox */
+    .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+    }
+    .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border: 5px solid white;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>CT - Cát Tường</h1>
+    <p>Vẻ đẹp sang trọng cho mọi không gian</p>
+</header>
+
+<div class="gallery">
+    <div class="project">
+        <img src="https://via.placeholder.com/400x300?text=Cong+Trinh+1" alt="Công trình 1">
+        <h3>Công trình Biệt thự Vinhomes</h3>
+        <p>Rèm cửa cao cấp kết hợp tông vàng kem tạo không gian sang trọng.</p>
+    </div>
+    <div class="project">
+        <img src="https://via.placeholder.com/400x300?text=Cong+Trinh+2" alt="Công trình 2">
+        <h3>Nhà phố Quận 7</h3>
+        <p>Phong cách hiện đại, sử dụng rèm vải nhập khẩu chống nắng hiệu quả.</p>
+    </div>
+    <div class="project">
+        <img src="https://via.placeholder.com/400x300?text=Cong+Trinh+3" alt="Công trình 3">
+        <h3>Căn hộ Masteri</h3>
+        <p>Rèm xếp lớp màu trung tính, tạo sự ấm áp và thanh lịch.</p>
+    </div>
+    <div class="project">
+        <img src="https://via.placeholder.com/400x300?text=Cong+Trinh+4" alt="Công trình 4">
+        <h3>Khách sạn Boutique</h3>
+        <p>Giải pháp rèm sang trọng, bền đẹp cho không gian nghỉ dưỡng.</p>
+    </div>
+    <div class="project">
+        <img src="https://via.placeholder.com/400x300?text=Cong+Trinh+5" alt="Công trình 5">
+        <h3>Resort ven biển</h3>
+        <p>Rèm sheer nhẹ nhàng, tận dụng ánh sáng tự nhiên và gió biển.</p>
+    </div>
+</div>
+
+<footer>
+    Liên hệ: 0376 242 410 | Cát Tường Màn Cửa
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <img src="" alt="Xem ảnh lớn">
+</div>
+
+<script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    document.querySelectorAll('.project img').forEach(img => {
+        img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightbox.style.display = 'flex';
+        });
+    });
+    lightbox.addEventListener('click', () => {
+        lightbox.style.display = 'none';
+    });
+</script>
+
+</body>
+</html>
